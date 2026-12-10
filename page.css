@@ -1,0 +1,18 @@
+
+:root{color-scheme:light;--ink:#1e261c;--green:#285d42;--line:#dce5d5}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Anuphan,"Noto Sans Thai",Tahoma,sans-serif;background:#f4f7f2;color:var(--ink)}
+[hidden]{display:none!important}
+#separated-report-main{width:100%;min-width:0;padding:clamp(8px,2vw,22px)}
+#open-app{background:#fff;max-width:44rem;margin:clamp(28px,7vh,72px) auto;padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:18px;line-height:1.65}
+#open-app h1{margin:0 0 8px;font-size:clamp(1.4rem,4vw,2rem)}
+.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:10px;background:var(--green);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;padding:10px 16px}
+.button:disabled{opacity:.55;cursor:default}
+.eyebrow{color:var(--green);font-size:.9rem;font-weight:700}
+select,input,.mu-choice-trigger{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:8px 10px;min-height:40px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #276444;outline-offset:2px}
+#report-view .report-simple-period label{max-width:100%}
+#report-view .report-simple-period{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) auto}
+#report-view .report-simple-period #print{min-width:44px}
+@media(max-width:360px){#report-view .report-simple-period{gap:6px;padding:8px}#report-view .report-simple-period input{padding-inline:5px}}
+@media print{#separated-report-main{padding:0}#open-app{display:none!important}}

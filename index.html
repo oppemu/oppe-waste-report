@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'">
+<title>รายงานการจัดการขยะ | งานภูมิทัศน์และสิ่งแวดล้อม</title>
+<link rel="stylesheet" href="common/popup-select.css">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="page.css">
+<script src="report.js" defer></script>
+<script src="common/dataset-adapter.js" defer></script>
+<script src="config/report-mappings.js" defer></script>
+<script src="common/report-analytics.js" defer></script>
+<script src="common/report-charts.js" defer></script>
+<script src="config/report-source.js" defer></script>
+<script src="common/report-unified.js" defer></script>
+<script src="common/report-edit.js" defer></script>
+<script src="common/report-pdf.js" defer></script>
+<script src="common/report-controller.js" defer></script>
+<script src="common/report-preview.js" defer></script>
+<script src="common/popup-select.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body><main id="separated-report-main">
+<section id="open-app" aria-labelledby="open-app-title"><h1 id="open-app-title">รายงานการจัดการขยะ</h1><p>เปิดจากเมนูรายงานในแอปหลักเพื่อใช้สิทธิ์และฐานข้อมูลเดิม</p><a class="button" href="../Landscape-and-Environment-Section/#report" target="_top">เปิดรายงานในแอปหลัก</a></section>
+<section id="report-view" hidden>
+          <!-- โครงสร้างหน้ารายงานผู้บริหาร -->
+          <div class="report-controls">
+            <!-- โครงสร้างแถบควบคุมช่วงเวลาและการนำเข้า -->
+            <div class="report-heading">
+              <p class="eyebrow">เอกสารสำหรับผู้บริหาร</p>
+              <h2 id="report-view-title">รายงานการจัดการขยะ</h2>
+            </div>
+            <!-- โครงสร้างหัวข้อหน้ารายงาน -->
+            <div class="period-controls report-simple-period" role="group" aria-label="เลือกเดือน ปี และดาวน์โหลดรายงาน">
+              <label>เดือน<select id="report-month-choice" aria-label="เดือนรายงาน"></select></label>
+              <label>ปี พ.ศ.<input id="report-year-choice" type="number" min="2443" max="2942" step="1" inputmode="numeric" aria-label="ปีรายงาน พ.ศ."></label>
+              <button id="print" class="button" type="button" disabled>PDF</button>
+            </div>
+          </div>
+          <!-- ช่องสัญญาภายในเดิมเก็บไว้เพื่อไม่เปลี่ยนรูปแบบรายงาน แต่ไม่มีการนำเข้าไฟล์/ข้อมูลตัวอย่างในหน้ารายงานนี้ -->
+          <div hidden aria-hidden="true" id="report-legacy-controls">
+            <select id="period-type"><option value="month" selected>รายเดือน</option></select>
+            <label id="period-month"><input type="month" id="month"></label>
+            <label id="period-day" hidden><input type="date" id="report-day"></label>
+            <label id="period-year" hidden><input type="number" id="report-year"></label>
+            <button id="report-connect" type="button">เชื่อมข้อมูล</button>
+            <button id="report-refresh" type="button">อ่านใหม่</button>
+            <button id="report-disconnect" type="button">หยุด</button>
+            <label id="import-label"><input id="import" type="file" accept="application/json,.json" disabled></label>
+          </div>
+          <details class="document-fields" hidden>
+            <summary>ข้อมูลหนังสือและผู้ลงนาม (กรอกเอง)</summary>
+            <!-- หัวกล่องกดเปิดเพื่อกรอกเลขหนังสือ วันที่ ผู้รับ และผู้ลงนาม -->
+            <div>
+              <label
+                >เลขที่หนังสือ<input
+                  id="document-number"
+                  maxlength="40"
+                  autocomplete="off" /></label
+              ><label
+                >วันที่หนังสือ<input id="document-date" type="date" /></label
+              ><label
+                >เรียน<input
+                  id="document-recipient"
+                  maxlength="80"
+                  autocomplete="off" /></label
+              ><label
+                >ชื่อ / ตำแหน่งผู้ลงนาม<input
+                  id="document-signatory"
+                  maxlength="80"
+                  autocomplete="off"
+              /></label>
+            </div>
+            <!-- ช่องกรอกที่อยู่ในป้ายกำกับนี้ส่งค่าด้วย id ให้ตัวควบคุมอ่าน -->
+          </details>
+          <!-- ช่องกรอกที่อยู่ในป้ายกำกับนี้ส่งค่าด้วย id ให้ตัวควบคุมอ่าน -->
+          <p id="import-status" role="status">
+            เลือกเดือนและปี ระบบจะอ่านข้อมูลจริงจากชีตให้อัตโนมัติ
+          </p>
+          <p id="report-source" class="report-source-status" hidden></p> <!-- สถานะข้อมูลอยู่นอกเอกสารและไม่พิมพ์ -->
+              <details class="report-data-details" hidden><summary>ดูข้อมูลต้นทางและความครอบคลุม</summary> <!-- เก็บตารางเดิมสำหรับตรวจสอบโดยไม่ซ้ำในหน้าพิมพ์ -->
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">รายการ</th>
+                    <th scope="col">ปริมาณ / มูลค่า</th>
+                    <th scope="col">ความครอบคลุมข้อมูล</th>
+                  </tr>
+                </thead>
+                <tbody id="report-metrics"></tbody>
+              </table>
+              </details> <!-- ปิดข้อมูลตรวจสอบที่ผู้ใช้เปิดดูได้ -->
+              <!-- โครงสร้างตารางปริมาณ มูลค่า และความครอบคลุม -->
+              <details class="report-notes-ui" hidden><summary>คำอธิบายข้อมูลสำหรับตรวจสอบ (ไม่พิมพ์ในรายงาน)</summary>
+                <p>
+                  <strong>หมายเหตุ:</strong> — หมายถึงไม่มีข้อมูลที่ใช้สรุปได้
+                  ไม่ใช่ศูนย์; ข้อมูลบางส่วนต้องตรวจสอบก่อนอ้างอิง
+                  น้ำหนักแต่ละขั้นตอนแสดงแยกกัน ไม่รวมซ้ำเป็นยอดขยะทั้งหมด
+                </p>
+                <p>
+                  ฮิวมัสในตารางต้นทางยังไม่ได้ยืนยันว่าเป็นผลผลิตที่ไม่ซ้ำ จึงยังไม่ใช้ในกราฟผลผลิต; ขยะอันตรายเป็นยอดแจ้ง
+                  ไม่ใช่ยอดกำจัดจริง ยังไม่สรุปขยะทั่วไป คงคลัง การกำจัด RDF
+                  หรือก๊าซเรือนกระจก
+                </p>
+                <p>
+                  ใช้ประกอบการทบทวนการจัดการขยะ
+                  ไม่ใช่ใบรับรองมาตรฐาน ISO
+                </p>
+                <p>ส่วนต่างเงินขาย − เงินซื้อในเดือนนั้น ไม่ใช่กำไรสุทธิทางบัญชี และยังไม่หักค่าใช้จ่ายอื่นหรือปรับต้นทุนสินค้าคงเหลือ</p>
+              </details>
+              <!-- โครงสร้างหมายเหตุข้อจำกัดของยอดและการอ้าง ISO -->
+          <!-- โครงสร้างสถานะนำเข้าข้อมูล -->
+          <div
+            class="report-scroll" id="report-document"
+            aria-label="เอกสารรายงาน พอดีกับความกว้างหน้าจอ"
+          >
+            <!-- โครงสร้างสถานะนำเข้าข้อมูล -->
+            <article id="report-page">
+              <!-- โครงสร้างสถานะนำเข้าข้อมูล -->
+              <header class="letterhead">
+                <img
+                  src="assets/report-reference/report-logo.png"
+                  alt="ตรามหาวิทยาลัยมหิดล"
+                />
+                <div>งานภูมิทัศน์และสิ่งแวดล้อม<br>กองกายภาพและสิ่งแวดล้อม<br>สำนักงานอธิการบดี มหาวิทยาลัยมหิดล<br>โทร 02-441-4400 ต่อ 1211</div>
+              </header>
+              <!-- โครงสร้างหัวหนังสือที่ใช้ตราเดิมและชื่อหน่วยงาน -->
+              <div class="letter-meta">
+                <p><span>ที่</span><span id="report-number"></span></p>
+                <p><span>วันที่</span><span id="report-letter-date"></span></p>
+                <p>
+                  <span>เรื่อง</span
+                  ><span
+                    >สรุปรายงานการจัดการขยะ <span id="report-month"></span
+                  ></span>
+                </p>
+                <p><span>เรียน</span><span id="report-recipient"></span></p>
+              </div>
+              <!-- โครงสร้างบรรทัดเลขที่ วันที่ เรื่อง และเรียน -->
+              <p class="letter-intro"> <!-- ย่อหน้าแรกอธิบายงานหลังบรรทัดที่ วันที่ เรื่อง และเรียน -->
+                ตามที่งานภูมิทัศน์และสิ่งแวดล้อม ดำเนินงานด้านการจัดการขยะและวัสดุ <!-- เกริ่นภารกิจโดยไม่เติมยอดหรือคำรับรอง -->
+                และจัดเก็บข้อมูลผลการดำเนินงานไว้ในฐานข้อมูลของหน่วยงาน นั้น <!-- จบย่อหน้าแรกตามรูปแบบหนังสือที่ผู้ใช้ขอ -->
+              </p> <!-- จบย่อหน้า ตามที่ -->
+              <p class="letter-intro"> <!-- ย่อหน้าที่สองเสนอรายงานตามช่วงที่เลือกและขอบเขตนำเข้า -->
+                ในการนี้ งานภูมิทัศน์และสิ่งแวดล้อม ขอรายงานผลการจัดการขยะและวัสดุ <!-- ไม่อ้างว่าโหลดข้อมูลสดหรือรับรองยอดแล้ว -->
+                <span id="report-intro-period"></span> ตามขอบเขตข้อมูลที่อ่านได้ <!-- ให้ controller เติมวัน เดือน หรือปีเดียวกับบรรทัดเรื่อง -->
+                เพื่อประกอบการพิจารณาของผู้บริหาร โดยมีรายละเอียด ดังนี้ <!-- นำเข้าสู่ตารางรายงานโดยไม่เพิ่มข้อผูกพัน -->
+              </p> <!-- จบย่อหน้า ในการนี้ ก่อนแสดงขอบเขตข้อมูลและตาราง -->
+              <div id="report-analytics"></div> <!-- กราฟขยะ ผลิตภัณฑ์ และธนาคารขยะตามช่วงรายงาน -->
+              <div class="report-closing"> <!-- ลายเซ็นและข้อความตรวจทานอยู่หน้าด้วยกัน -->
+              <div class="letter-signature">(<span id="report-signatory"></span>)<br>หัวหน้างานภูมิทัศน์และสิ่งแวดล้อม</div>
+              <!-- โครงสร้างช่องลงชื่อและชื่อผู้ลงนาม -->
+              <footer>
+                ฉบับตรวจทาน · ตรวจสอบแหล่งข้อมูลและลงนามก่อนใช้อ้างอิง ·
+                ไม่มีการแก้ไขฐานข้อมูลจากรายงานนี้
+              </footer>
+              </div> <!-- ปิดส่วนลงนามและท้ายหนังสือ -->
+              <!-- โครงสร้างข้อความฉบับตรวจทานท้ายหน้า -->
+            </article>
+            <!-- โครงสร้างหน้ากระดาษหนังสือ -->
+          </div>
+          <!-- โครงสร้างกรอบเลื่อนดูเอกสาร A4 บนมือถือ -->
+        </section>
+</main></body></html>
