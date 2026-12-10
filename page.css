@@ -16,3 +16,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #report-view .report-simple-period #print{min-width:44px}
 @media(max-width:360px){#report-view .report-simple-period{gap:6px;padding:8px}#report-view .report-simple-period input{padding-inline:5px}}
 @media print{#separated-report-main{padding:0}#open-app{display:none!important}}
+
+/* Anchor the month dialog inside the visible top of the embedded report. */
+@media screen { .mu-choice-dialog[open]{inset:12px 0 auto!important;margin:0 auto!important;max-height:390px;overflow:auto}.mu-choice-options{max-height:245px!important} }
